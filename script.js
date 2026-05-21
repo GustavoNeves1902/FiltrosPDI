@@ -1163,7 +1163,7 @@ passaAltaAltoReforco.addEventListener("click", () => {
 
   isAltoReforço = 1;
 
-  aplicarPassaAltaBasicoEAltoReforco(3);
+  aplicarPassaAltaBasicoEAltoReforco(1);
 });
 
 function aplicarPassaAltaBasicoEAltoReforco(A = 0) {
