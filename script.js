@@ -160,20 +160,6 @@ function esconderControles() {
   isAltoReforço = 0;
 }
 
-function transformaremCiza(data) {
-  for (let i = 0; i < data.length; i += 4) {
-    let r = data[i];
-    let g = data[i + 1];
-    let b = data[i + 2];
-
-    let cinza = calcularLuminancia(r, g, b);
-
-    data[i] = cinza; //vermelho novo
-    data[i + 1] = cinza; //verde novo
-    data[i + 2] = cinza; //azul novo
-  }
-}
-
 function calcularLuminancia(r, g, b) {
   return Math.round(0.299 * r + 0.587 * g + 0.114 * b);
 }
@@ -248,7 +234,7 @@ function aplicarEscalaDeCinza() {
     canvasGraficoOrig.height
   );
 
-  transformaremCiza(data);
+  transformarVetorEmCinza(data);
 
   ctxFiltrado.putImageData(imageData, 0, 0);
 
@@ -281,7 +267,7 @@ function aplicarLimiariazacao() {
 
   const limiar = parseInt(document.getElementById("thresholdRange").value);
 
-  transformaremCiza(data);
+  transformarVetorEmCinza(data);
 
   for (let i = 0; i < data.length; i += 4) {
     let cor = data[i] >= limiar ? 255 : 0;
@@ -1253,12 +1239,13 @@ function aplicarOtsu() {
     canvasGraficoOrig.height
   );
 
-  transformaremCiza(data);
+ transformarVetorEmCinza(data);
 
   let histogramaCinza = gerarVetorHistograma(data);
   let totalPixels = data.length / 4;
 
   let somaTotal = 0;
+
   for (let i = 0; i < 256; i++) {
     somaTotal += i * histogramaCinza[i];
   }
