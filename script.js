@@ -1278,11 +1278,6 @@ function aplicarOtsu() {
     }
   }
 
-  console.log("Limiar escolhido:", limiar);
-  if(limiar > 0) {
-    console.log("limiar positivo");
-  }
-
   for (let i = 0; i < data.length; i += 4) {
     let cor = data[i] >= limiar ? 255 : 0;
 
