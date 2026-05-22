@@ -361,9 +361,11 @@ function aplicarOperacoesAritmeticas() {
         res = (vA / divisor) * 255;
       }
 
-      if (operacao === "soma" || operacao === "subtracao") {
-        res = Math.round((res + 255) / 3);
-      } else {
+      if (operacao === "soma"){
+        res = Math.round(res /2);
+      } else if(operacao === "subtracao"){
+        res = Math.round((res + 255)/2);
+      }else{
         res = Math.round(res);
       }
 
