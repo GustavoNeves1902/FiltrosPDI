@@ -189,6 +189,8 @@ function aplicarNegativo() {
   esconderControles();
   const { imageData, data } = obterPixels();
 
+  transformarVetorEmCinza(data);
+
   document.getElementById("graficoOriginal").style.display = "block";
   let histogramaOriginal = gerarVetorHistograma(data);
   desenharGrafico(
@@ -317,11 +319,15 @@ function aplicarOperacoesAritmeticas() {
 
   const { data: dataA } = obterPixels();
 
+
   const imgDataB = ctxImagemB.getImageData(0, 0, width, height);
   const dataB = imgDataB.data;
 
   const saida = ctxFiltrado.createImageData(width, height);
   const dataSaida = saida.data;
+
+  transformarVetorEmCinza(dataA);
+  transformarVetorEmCinza(dataB);
 
   document.getElementById("graficoOriginal").style.display = "block";
   let histogramaOriginal = gerarVetorHistograma(dataA);
