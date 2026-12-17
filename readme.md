@@ -1,3 +1,5 @@
+Projeto desenvolvido na disciplina de Processamento de Imagens Digitais
+
 **_estruturada do projeto_**
 
 1. No início do código, foram instanciadas todas as variáveis necessárias e utilizadas;
